@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\GE}{\mathrm{GE}}
+\newcommand{\CMLSI}{\mathrm{CMLSI}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\affdim}{\operatorname{affdim}}
+\newcommand{\htop}{\operatorname{ht}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm{O}}
+
+\title{\textbf{Exact Entropic Ricci Curvature of Non-Abelian Fourier Multipliers: Amenable B\'ezout Cocycle Rigidity, Universal Coxeter Wall-Hypercube Curvature, Rank-2 Plane Additivity, and the Kleinian $\mathrm{SU}(2)$--$\mathrm{SO}(3)$ Dichotomy}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a discrete group and $\mathcal{L}_\psi(\lambda_g) = -\psi(g)\lambda_g$ a symmetric Fourier (Herz--Schur) multiplier generator on the reduced group $C^*$-algebra $C^*_r(G)$ and group von Neumann algebra $L(G)$, associated via Schoenberg's theorem with a conditionally negative definite function $\psi(g) = \|b(g)\|^2$ and orthogonal $1$-cocycle $b : G \to \mathcal{H}_\pi$. While Bakry--\'Emery curvature and complete gradient estimates $\GE_\Lambda^{\cb}(\kappa, \infty)$ for Schur multipliers on $M_d(\C)$ were recently linked to Hadamard-square Gram matrices and projective B\'ezout bounds \cite{ErikssonC11,ErikssonC12}, the exact non-abelian group-algebra theory---including Coxeter word lengths and finite Lie-subgroup character multipliers---has remained largely unexplored beyond isolated estimates. We establish four main theorems.
+
+First (\emph{Non-Abelian Fourier-to-Cocycle Law, Zero Entanglement Gap, and Amenable B\'ezout Rigidity}, Theorem~\ref{thm:fourier_bezout}), on every discrete group $G$ the Dirichlet kernel $K(g,h) = \frac{1}{2}(\psi(g)+\psi(h)-\psi(g^{-1}h)) = \langle b(g), b(h)\rangle$ gives $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) \ge \kappa_{\mathrm{Gram}}(K) := \sup\{\kappa \ge 0 : K \circ K \ge \kappa K\}$, with comultiplication $\Delta(\lambda_g) = \lambda_g \otimes \lambda_g$ transferring Kubo--Ando operator SOS bounds from the Schur multiplier $\mathcal{L}_{b(G)}^{\mathrm{Schur}}$. Whenever $G$ is finite or amenable, evaluation on the trivial character $\varepsilon : C^*_r(G) \to \C$ yields exact equality with zero entanglement gap, $\kappa_{\BE}^{(1)}(\mathcal{L}_\psi) = \kappa_{\BE}^{\PPT}(\mathcal{L}_\psi) = \kappa_{\BE}^{\cb}(\mathcal{L}_\psi) = \kappa_{\mathrm{Gram}}(K)$ (and $\kappa_{\BE}^{\sa} = \kappa_{\BE}^{\cb}$ whenever $\psi$ is central), and enforces an unconditional \emph{Amenable B\'ezout Cocycle Ceiling}: if $r = \dim\spanop(b(G)) < \infty$, then $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) > 0 \implies |b(G)| \le 2^r \implies [G : \ker(b)] \le 2^r$. Thus every proper finite-rank $1$-cocycle on an infinite amenable group (such as $\Z^r$ or discrete Heisenberg groups) has $\kappa_{\BE}^{\cb} = 0$.
+
+Second (\emph{Universal Exact Curvature for All Coxeter Groups and Free Groups}, Theorem~\ref{thm:coxeter_univ}), for every Coxeter group $(W, S)$ (finite or infinite, $|S| \ge 1$) with conjugation-invariant positive wall weights $w_\alpha > 0$ ($\ell_{\mathbf{w}}(w) = \sum_{\alpha \in \Phi^+: w^{-1}\alpha < 0} w_\alpha$) and for every free group $\F_r$, the Bo\.zejko--Januszkiewicz--Spatzier wall cocycle $b_{\mathbf{w}} : W \hookrightarrow \prod_{\alpha \in \Phi^+} \{0, \sqrt{w_\alpha}\}$ combined with hereditary orthogonal-box restriction and comultiplication certifies $\GE_\Lambda^{\cb}(\min_{s\in S} w_s, \infty)$ for \emph{every} symmetric Kubo--Ando mean $\Lambda$ and $\CMLSI(\mathcal{L}_{\ell_{\mathbf{w}}}) \ge 2\min_{s\in S} w_s$, with exact equality $\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = \kappa_{\BE}^{\sa} = \min_{s\in S} w_s$ (and exact $\kappa = 1$, $\CMLSI \ge 2$ for standard Coxeter length $\ell(w)$) for every finite or amenable Coxeter group (and on $C^*_{\max}(W)$ in general).
+
+Third (\emph{Exact Diagonal Rank-$2$ Plane Additivity Law for Finite Coxeter Groups}, Theorem~\ref{thm:rank2_law}), despite the uniform global minimum $\kappa = 1$, the full directional Bakry--\'Emery curvature tensor $\Omega_W^{-1}$ of \emph{every} finite Coxeter group $(W, S)$ is \emph{exactly diagonal} in the positive-root basis $\Phi^+$, with each diagonal entry equal to the additive sum of parabolic contributions from all rank-$2$ root planes $P \in \mathcal{P}_2(\alpha)$ containing $\alpha$ as an interior root:
+\[
+\bigl(\Omega_W^{-1}\bigr)_{\alpha,\beta} = \delta_{\alpha\beta}\left(1 + \sum_{P \in \mathcal{P}_2(\alpha)} \frac{2\bigl(k_P(\alpha)-1\bigr)\bigl(m_P - k_P(\alpha)\bigr)}{m_P}\right).
+\]
+This yields exact closed-form spectra across $I_2(m)$, $A_n = S_{n+1}$ ($\frac{2\htop(\alpha)+1}{3}$), $B_n$, $D_n$ (highest root $\frac{11}{3}$ in $W(D_4)$), and $W(F_4)$ ($1{,}152$ elements, $50$ planes $= 32\,A_2 + 18\,B_2$, highest root $\frac{20}{3}$).
+
+Fourth (\emph{Crystallographic Order-$5$ Obstruction and Complete Kleinian $\SU(2)$--$\SO(3)$--$\OO(2)$ Dichotomy}, Theorem~\ref{thm:kleinian}), for fundamental character multipliers $\psi_\pi(g) = d_\pi - \operatorname{Re}\Tr(\pi(g))$, any element of order $m \ge 5$ acting with a single angular frequency forces $\kappa_{\BE}^{\cb} = 0$ by $2$D B\'ezout restriction ($m > 2^2$). Consequently, among all finite subgroups of $\SU(2)$ ($\psi_{\mathrm{fund}} = 2 - \Tr$), $\kappa_{\BE}^{\cb} > 0$ holds \emph{if and only if} $G \in \{C_1, C_2, C_3, C_4, Q_8 = 2D_2\}$, with $Q_8 = \beta_4$ the \emph{unique} non-abelian survivor ($\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = 1$, $\CMLSI \ge 2$), while $C_{n\ge 5}, 2D_{n\ge 3}, 2T, 2O, 2I$ all collapse identically to $0$. Passing to the quotient $\SO(3)$ revives $A_4$ ($\frac{5}{3}$) and $S_4$ ($\frac{7}{6}$) (whose elements have order $\le 4$, doubled to $6, 8 > 4$ in $2T, 2O$), whereas icosahedral $A_5$ still collapses to $0$ via $C_5 \subset A_5$. All algebraic cores and exact rational/$\Q(\sqrt{5})$ matrix certificates (through all $1{,}152$ elements of $W(F_4)$) are verified by 18 standalone \texttt{Init}-only Lean~4.36.0 theorems and an AST-audited zero-float Python suite (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, \texttt{master\_sha256}: \texttt{92cfd4b6\dots a279}).
+\end{abstract}
+
+\section{Introduction}
+
+Non-abelian Fourier multipliers (also called Herz--Schur multipliers) on a discrete group $G$ form the canonical noncommutative generalization of translation-invariant Markov semigroups on Euclidean space and Abelian groups. Given a symmetric conditionally negative definite function $\psi : G \to \R_{\ge 0}$ ($\psi(e) = 0$, $\psi(g^{-1}) = \psi(g)$), the semigroup
+\begin{equation}\label{eq:fourier_qms}
+P_t(\lambda_g) = e^{-t\psi(g)} \lambda_g, \qquad \mathcal{L}_\psi(\lambda_g) = -\psi(g)\lambda_g
+\end{equation}
+acts as a symmetric, unital, trace-preserving quantum Markov semigroup (QMS) on the group algebra $\C[G]$, extending to both the reduced group $C^*$-algebra $C^*_r(G)$ and the tracial group von Neumann algebra $L(G)$ \cite{JungeZeng2015,WirthZhang2021,BrannanGaoJunge2022}. By Schoenberg's theorem \cite{Schoenberg1938}, $\psi$ admits an orthogonal $1$-cocycle representation $\psi(g) = \|b(g)\|^2$, where $\pi : G \to \OO(\mathcal{H}_\pi)$ is an orthogonal representation on a real Hilbert space $\mathcal{H}_\pi$ and $b : G \to \mathcal{H}_\pi$ satisfies $b(gh) = b(g) + \pi(g)b(h)$.
+
+Recent developments in noncommutative optimal transport \cite{CarlenMaas2017,WirthZhang2021,MunchWirthZhang2024} have established complete entropic Ricci curvature lower bounds $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L})$ (defined via complete gradient estimates $\GE_\Lambda^{\cb}(\kappa, \infty)$ for symmetric Kubo--Ando operator means $\Lambda$) and complete modified logarithmic Sobolev inequalities ($\CMLSI$) as the primary tools for dimension-free quantum mixing. For \emph{Schur} multipliers $P_t(X) = e^{-tA} \circ X$ on $M_d(\C)$ ($A_{ij} = \|v_i - v_j\|^2$, $V \subset \R^r$), \cite{ErikssonC11,ErikssonC12} revealed an exact Hadamard-square Gram law with zero entanglement gap, an unconditional projective B\'ezout cap $|V| \le 2^r$, projective $\mathrm{PGL}_{r+1}(\R)$ invariance with Cayley--Bacharach moduli, and hereditary subset lifting for edge-symmetric operator SOS certificates.
+
+This paper develops the parallel---and substantially richer---exact theory for \emph{non-abelian Fourier multipliers} on group algebras $L(G)$ and $C^*_r(G)$, uncovering four interlocking phenomena:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{Amenable B\'ezout Cocycle Rigidity (Theorem~\ref{thm:fourier_bezout}):} Every Fourier multiplier $\mathcal{L}_\psi$ has Bakry--\'Emery curvature bounded below by the Hadamard-square Gram constant $\kappa_{\mathrm{Gram}}(K)$ of its $1$-cocycle kernel $K(g,h) = \langle b(g), b(h)\rangle$. When $G$ is finite or amenable, evaluation on the trivial character $\varepsilon(\lambda_g) = 1$ yields exact equality with zero entanglement gap and forces $|b(G)| = [G : \ker(b)] \le 2^r$ whenever $\dim\spanop(b(G)) = r < \infty$---collapsing every proper finite-rank cocycle on every infinite amenable group to $\kappa_{\BE}^{\cb} = 0$.
+\item \textbf{Universal Exact Curvature of All Coxeter Groups and Free Groups (Theorem~\ref{thm:coxeter_univ}):} Every Coxeter group $(W, S)$ (finite or infinite) with conjugation-invariant positive wall weights $w_\alpha > 0$ embeds via the Bo\.zejko--Januszkiewicz--Spatzier wall cocycle \cite{BJS1988} into an orthogonal box $\prod_{\alpha \in \Phi^+} \{0, \sqrt{w_\alpha}\}$. Combining hereditary subset restriction \cite{ErikssonC12} with comultiplication $\Delta(\lambda_w) = \lambda_w \otimes \lambda_w$ yields a five-line self-contained proof of $\GE_\Lambda^{\cb}(\min_{s\in S} w_s, \infty)$ for \emph{all} symmetric Kubo--Ando means $\Lambda$ and $\CMLSI(\mathcal{L}_{\ell_{\mathbf{w}}}) \ge 2\min_{s\in S} w_s$, saturated identically at $\min_{s\in S} w_s$ ($= 1$ for standard Coxeter length $\ell(w)$) by the self-adjoint simple-reflection witness $X = \lambda_s$.
+\item \textbf{Exact Diagonal Rank-$2$ Plane Additivity Law (Theorem~\ref{thm:rank2_law}):} Going beyond the scalar minimum $\kappa = 1$, we compute the \emph{entire} directional Bakry--\'Emery curvature tensor $\Omega_W^{-1}$ of every finite Coxeter group $(W, S)$ in closed form. Remarkably, $\Omega_W^{-1}$ is \emph{strictly diagonal} in the positive-root basis $\Phi^+$, and each root's directional curvature equals $1$ plus the exact sum of parabolic contributions $\frac{2(k_P(\alpha)-1)(m_P-k_P(\alpha))}{m_P}$ over all rank-$2$ root planes $P \in \mathcal{P}_2(\alpha)$ containing $\alpha$ as an interior root---verified with zero error across $I_2(m)$, $A_n$, $B_n$, $W(D_4)$, and all $1{,}152$ elements and $50$ planes of $W(F_4)$ (where the highest roots reach $\frac{20}{3}$).
+\item \textbf{Crystallographic Order-$5$ Obstruction and Kleinian $\SU(2)$--$\SO(3)$--$\OO(2)$ Dichotomy (Theorem~\ref{thm:kleinian}):} For fundamental character multipliers $\psi_\pi(g) = d_\pi - \operatorname{Re}\Tr(\pi(g))$, any element of order $m \ge 5$ with a single angular frequency triggers $2$D B\'ezout collapse ($m > 2^2 = 4$). This yields a complete ADE classification in $\SU(2)$ ($Q_8 = \beta_4$ is the \emph{unique} non-abelian survivor, $\kappa_{\CM,\Lambda}^{\cb} = 1$, while $2D_{n\ge 3}, 2T, 2O, 2I$ all collapse to $0$) contrasted sharply with $\SO(3)$ (where $A_4 \mapsto \frac{5}{3}$ and $S_4 \mapsto \frac{7}{6}$ revive, while $A_5$ collapses via $C_5 \subset A_5$).
+\end{enumerate}
+
+\section{Preliminaries: Non-Abelian Group Algebras, 1-Cocycles, and Comultiplication}\label{sec:prelim}
+
+Let $G$ be a discrete group with identity $e$, left regular representation $\lambda : G \to \mathcal{B}(\ell^2(G))$, $(\lambda_g f)(x) = f(g^{-1}x)$, group algebra $\C[G] = \spanop\{\lambda_g : g \in G\}$, reduced group $C^*$-algebra $C^*_r(G) = \overline{\C[G]}^{\|\cdot\|}$, and group von Neumann algebra $L(G) = \C[G]''$ equipped with the faithful normal tracial state $\tau(\sum_g x_g \lambda_g) = x_e$.
+
+A function $\psi : G \to \R_{\ge 0}$ is \emph{symmetric and conditionally negative definite} if $\psi(e) = 0$, $\psi(g^{-1}) = \psi(g)$, and $\sum_{g,h} \overline{c_g} c_h \psi(g^{-1}h) \le 0$ whenever $\sum_g c_g = 0$. By Schoenberg's theorem \cite{Schoenberg1938}, there exist a real Hilbert space $\mathcal{H}_\pi$, an orthogonal representation $\pi : G \to \OO(\mathcal{H}_\pi)$, and a $1$-cocycle $b : G \to \mathcal{H}_\pi$ ($b(gh) = b(g) + \pi(g)b(h)$, $b(e) = 0$) such that $\psi(g) = \|b(g)\|^2$. Since $b(g^{-1}) = -\pi(g^{-1})b(g)$ and $\pi(g^{-1})$ is orthogonal,
+\[
+\psi(g^{-1}h) = \bigl\|b(g^{-1}) + \pi(g^{-1})b(h)\bigr\|^2 = \bigl\|\pi(g^{-1})\bigl(b(h) - b(g)\bigr)\bigr\|^2 = \|b(h) - b(g)\|^2.
+\]
+Therefore the associated Dirichlet (Gromov) kernel satisfies the exact $1$-cocycle polarization identity (Lean Theorem~\texttt{fourier\_dirichlet\_cocycle\_polarization}):
+\begin{equation}\label{eq:cocycle_kernel}
+K(g, h) := \frac{1}{2}\bigl(\psi(g) + \psi(h) - \psi(g^{-1}h)\bigr) = \langle b(g), b(h)\rangle \qquad (g, h \in G).
+\end{equation}
+Notice that $G$ acts by affine isometries on $b(G) \subset \mathcal{H}_\pi$ via $\alpha_g(v) := \pi(g)v + b(g)$ (satisfying $\alpha_g(b(h)) = b(gh)$), making the point configuration $b(G)$ \emph{isometrically vertex-transitive}.
+
+For $\mathcal{L}_\psi(\lambda_g) = -\psi(g)\lambda_g$ on $\C[G]$, direct evaluation of the carr\'e du champ $\Gamma_1(X, Y) = \frac{1}{2}(\mathcal{L}_\psi(X^* Y) - \mathcal{L}_\psi(X)^* Y - X^*\mathcal{L}_\psi(Y))$ and iterated carr\'e du champ $\Gamma_2(X, Y) = \frac{1}{2}(\mathcal{L}_\psi(\Gamma_1(X, Y)) - \Gamma_1(\mathcal{L}_\psi X, Y) - \Gamma_1(X, \mathcal{L}_\psi Y))$ on $X = \sum_g \lambda_g \otimes A_g \in \C[G] \otimes M_k(\C)$ gives:
+\begin{equation}\label{eq:gamma12_group}
+\begin{aligned}
+\Gamma_1^{(k)}(X, X) &= \sum_{g, h \in G} K(g, h)\, (\lambda_g^* \lambda_h) \otimes (A_g^* A_h), \\
+\Gamma_2^{(k)}(X, X) &= \sum_{g, h \in G} K(g, h)^2\, (\lambda_g^* \lambda_h) \otimes (A_g^* A_h),
+\end{aligned}
+\end{equation}
+using $\lambda_g^* \lambda_h = \lambda_{g^{-1}h}$ and $\psi(g^{-1}) = \psi(g)$. We define:
+\begin{align*}
+\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) &:= \sup\bigl\{\kappa \in \R : \Gamma_2^{(k)}(X, X) \ge \kappa\,\Gamma_1^{(k)}(X, X) \;\forall k \ge 1,\; \forall X \in \C[G] \otimes M_k(\C)\bigr\}, \\
+\kappa_{\BE}^{(1)}(\mathcal{L}_\psi) &:= \sup\bigl\{\kappa \in \R : \Gamma_2(X, X) \ge \kappa\,\Gamma_1(X, X) \;\forall X \in \C[G]\bigr\}, \\
+\kappa_{\BE}^{\sa}(\mathcal{L}_\psi) &:= \sup\bigl\{\kappa \in \R : \Gamma_2(X, X) \ge \kappa\,\Gamma_1(X, X) \;\forall X = X^* \in \C[G]\bigr\}.
+\end{align*}
+Here positivity is tested in $C^*_r(G) \otimes M_k(\C)$ (equivalently on $\ell^2(G) \otimes \C^k$). For finite $G$, $\mathcal{L}_\psi$ also defines a finite-dimensional tracial QMS on $L(G) = \C[G] \cong \bigoplus_{\pi \in \widehat{G}} M_{d_\pi}(\C)$, for which complete gradient estimates $\GE_\Lambda^{\cb}(\kappa, \infty)$ and $\CMLSI(\mathcal{L}_\psi)$ follow the standard Wirth--Zhang / Carlen--Maas framework \cite{CarlenMaas2017,WirthZhang2021,MunchWirthZhang2024}; for infinite $G$, $\GE_\Lambda^{\cb}(\kappa, \infty)$ is understood on $L(G)$ via finite-support densities and normal extension \cite{WirthZhang2021,BrannanGaoJunge2022}.
+
+\section{Non-Abelian Fourier-to-Cocycle Law and Amenable B\'ezout Rigidity}\label{sec:fourier_bezout}
+
+\begin{theorem}[Fourier-to-Cocycle Hadamard-Square Law, Zero Entanglement Gap, and Amenable B\'ezout Rigidity]\label{thm:fourier_bezout}
+Let $G$ be a discrete group and $\psi : G \to \R_{\ge 0}$ a symmetric conditionally negative definite function with orthogonal $1$-cocycle $b : G \to \mathcal{H}_\pi$ and kernel $K(g, h) = \langle b(g), b(h)\rangle$. Set
+\begin{equation}\label{eq:kappa_gram}
+\kappa_{\mathrm{Gram}}(K) := \sup\Bigl\{\kappa \ge 0 : \sum_{g,h \in F} \bigl(K(g,h)^2 - \kappa K(g,h)\bigr)\overline{c_g} c_h \ge 0 \quad \forall\text{ finite } F \subset G,\; \forall c \in \C^F\Bigr\}.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Universal lower bound and comultiplication transference:} For every discrete group $G$ (amenable or non-amenable), $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) \ge \kappa_{\mathrm{Gram}}(K) \ge 0$. Moreover, if $G$ is finite (so $V := b(G)$ is finite), the trace-preserving $*$-homomorphism $\Delta : L(G) \to L(G) \otimes M_{|G|}(\C)$ given by $\Delta(\lambda_g) := \lambda_g \otimes \sum_{x \in G} E_{x, g^{-1}x}$ intertwines $\mathcal{L}_\psi$ with $\id_{L(G)} \otimes \mathcal{L}_{K}^{\mathrm{Schur}}$, yielding
+\begin{equation}\label{eq:comult_transfer}
+\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_\psi) \ge \kappa_{\CM,\Lambda}^{\cb}\bigl(\mathcal{L}_{b(G)}^{\mathrm{Schur}}\bigr) \quad\text{and}\quad \CMLSI(\mathcal{L}_\psi) \ge \CMLSI\bigl(\mathcal{L}_{b(G)}^{\mathrm{Schur}}\bigr)
+\end{equation}
+for every symmetric Kubo--Ando operator mean $\Lambda$.
+\item \textbf{Exact equality and zero entanglement gap for finite and amenable groups:} Whenever $G$ is finite or amenable,
+\begin{equation}\label{eq:fourier_exact}
+\kappa_{\BE}^{(1)}(\mathcal{L}_\psi) = \kappa_{\BE}^{\PPT}(\mathcal{L}_\psi) = \kappa_{\BE}^{\cb}(\mathcal{L}_\psi) = \kappa_{\mathrm{Gram}}(K) = \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{b(G)}^{\mathrm{Schur}}\bigr)
+\end{equation}
+(where the final equality applies when $b(G)$ is finite, collapsing the vertex minimum to the single vertex $v_e = 0$ by cocycle vertex-transitivity). If in addition $\psi$ is central ($\psi(gh) = \psi(hg)$ for all $g, h \in G$), then also $\kappa_{\BE}^{\sa}(\mathcal{L}_\psi) = \kappa_{\BE}^{\cb}(\mathcal{L}_\psi)$.
+\item \textbf{Amenable B\'ezout Cocycle Rigidity and subgroup monotonicity:} Assume $G$ is amenable (or finite). If $H \le G$ is any subgroup, then $\kappa_{\BE}^{\cb}(\mathcal{L}_{\psi|_H}) \ge \kappa_{\BE}^{\cb}(\mathcal{L}_\psi)$. Furthermore, if $r := \dim\spanop(b(G)) < \infty$, then
+\begin{equation}\label{eq:amenable_bezout}
+\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) > 0 \implies \bigl|b(G)\bigr| \le 2^r \implies \bigl[G : \ker(b)\bigr] \le 2^r,
+\end{equation}
+where $\ker(b) := \{g \in G : b(g) = 0\} = \{g \in G : \psi(g) = 0\} \le G$. In particular, every proper finite-rank $1$-cocycle on any infinite amenable group (including $\Z^r$, discrete Heisenberg groups $H_3(\Z)$, and finitely generated solvable or crystallographic groups) has exact zero curvature $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_\psi) = \kappa_{\BE}^{\cb}(\mathcal{L}_\psi) = 0$ (for every $\Lambda$ slowly varying at $0^+$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} Let $X = \sum_{g \in F} \lambda_g \otimes A_g \in \C[G] \otimes M_k(\C)$ ($F \subset G$ finite) and let $\Phi \in \ell^2(G) \otimes \C^k$. Setting $v_g := (\lambda_g \otimes A_g)\Phi \in \ell^2(G) \otimes \C^k$, \eqref{eq:gamma12_group} yields
+\[
+\bigl\langle \Phi \bigm| \bigl(\Gamma_2^{(k)} - \kappa\Gamma_1^{(k)}\bigr)(X, X) \bigm| \Phi\bigr\rangle
+= \sum_{g, h \in F} \bigl(K(g, h)^2 - \kappa K(g, h)\bigr)\, \langle v_g, v_h\rangle.
+\]
+Since the Gram matrix $[\langle v_g, v_h\rangle]_{g,h \in F}$ is positive semidefinite, Schur's product theorem implies that the right-hand side is $\ge 0$ whenever $K \circ K - \kappa K \succeq 0$ on $F$. Taking the supremum over $\kappa$ gives $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) \ge \kappa_{\mathrm{Gram}}(K) \ge 0$ (and $\kappa_{\mathrm{Gram}}(K) \ge 0$ because $K \succeq 0 \implies K \circ K \succeq 0$).
+
+For finite $G$, let $\Delta(\lambda_g) := \lambda_g \otimes U_g \in L(G) \otimes M_{|G|}(\C)$ where $U_g = \sum_{x \in G} E_{gx, x}$ is the left regular permutation matrix. Since $g \mapsto U_g$ is a unitary representation, $\Delta$ is an injective unital $*$-homomorphism satisfying $(\tau \otimes \frac{1}{|G|}\Tr)(\Delta(\lambda_g)) = \delta_{g,e} = \tau(\lambda_g)$. For the Schur multiplier $\mathcal{L}_{K}^{\mathrm{Schur}}(E_{x,y}) = -\|b(x) - b(y)\|^2 E_{x,y} = -\psi(x^{-1}y) E_{x,y}$, we compute
+\[
+(\id \otimes \mathcal{L}_{K}^{\mathrm{Schur}})\bigl(\Delta(\lambda_g)\bigr)
+= \lambda_g \otimes \sum_{x \in G} \bigl(-\psi((gx)^{-1} x)\bigr) E_{gx, x}
+= -\psi(g^{-1})\, \Delta(\lambda_g) = \Delta\bigl(\mathcal{L}_\psi(\lambda_g)\bigr).
+\]
+Because $\Delta$ is an injective trace-preserving $*$-homomorphism intertwining $\mathcal{L}_\psi$ with $\id_{L(G)} \otimes \mathcal{L}_K^{\mathrm{Schur}}$ (and $\mathcal{L}_K^{\mathrm{Schur}}$ factors cleanly through the quotient $M_{|b(G)|}(\C)$ by grouping elements with identical $b(g)$), any $\GE_\Lambda^{\cb}(\kappa, \infty)$ or $\CMLSI(\alpha)$ bound on $\mathcal{L}_{b(G)}^{\mathrm{Schur}}$ restricts identically to $\Delta(L(G)) \cong L(G)$ \cite[Prop.~3.15]{WirthZhang2021}, proving \eqref{eq:comult_transfer}.
+
+\textbf{(ii)} By Hulanicki's theorem, $G$ is amenable (in particular finite) if and only if the trivial character $\varepsilon : \C[G] \to \C$, $\varepsilon(\lambda_g) = 1$, extends to a continuous $*$-homomorphism (pure state) on $C^*_r(G)$. Applying $\varepsilon$ to the positivity inequality $(\Gamma_2 - \kappa\Gamma_1)(X, X) \ge 0$ in $C^*_r(G)$ for $X = \sum_{g \in F} c_g \lambda_g$ ($c \in \C^F$) gives directly from \eqref{eq:gamma12_group}:
+\[
+0 \le \varepsilon\bigl((\Gamma_2 - \kappa\Gamma_1)(X, X)\bigr) = \sum_{g, h \in F} \bigl(K(g, h)^2 - \kappa K(g, h)\bigr)\overline{c_g} c_h.
+\]
+Hence $\kappa_{\BE}^{(1)}(\mathcal{L}_\psi) \le \kappa_{\mathrm{Gram}}(K)$, which combined with (i) proves $\kappa_{\BE}^{(1)} = \kappa_{\BE}^{\PPT} = \kappa_{\BE}^{\cb} = \kappa_{\mathrm{Gram}}(K)$. When $b(G)$ is finite, $K(g, h) = \langle b(g) - 0, b(h) - 0\rangle$ is the vertex-$0$ Gram matrix $G^{(0)}$ of $b(G)$ (with repeated rows/columns for cosets of $\ker(b)$ leaving $\sup\{\kappa : G^{(0)} \circ G^{(0)} \ge \kappa G^{(0)}\}$ unchanged); by isometric vertex-transitivity $\alpha_g(b(h)) = b(gh)$, every vertex of $b(G)$ has an identical Gram matrix, so $\kappa_{\mathrm{Gram}}(K) = \kappa_{\BE}^{\cb}(\mathcal{L}_{b(G)}^{\mathrm{Schur}})$ by \cite[Thm.~2.1]{ErikssonC11}.
+
+If $\psi$ is central, then $\psi(gh^{-1}) = \psi(h^{-1}g) = \psi(g^{-1}h)$, so $K(g^{-1}, h^{-1}) = K(g, h)$ for all $g, h \in G$. Consequently the real involution $(Jc)_g := c_{g^{-1}}$ commutes with both $K$ and $K \circ K$, decomposing $\R^F$ (for symmetric finite $F = F^{-1}$) into orthogonal eigenspaces $V_+ = \{c : c_{g^{-1}} = c_g\}$ and $V_- = \{c : c_{g^{-1}} = -c_g\}$. Every $c \in V_+$ gives a self-adjoint element $X = \sum_g c_g \lambda_g = X^*$, and every $c \in V_-$ gives a self-adjoint element $X = i\sum_g c_g \lambda_g = X^*$. Thus testing $X = X^*$ exhausts the entire quadratic form $K \circ K - \kappa K$ on $\R^F$, proving $\kappa_{\BE}^{\sa}(\mathcal{L}_\psi) \le \kappa_{\mathrm{Gram}}(K) = \kappa_{\BE}^{\cb}(\mathcal{L}_\psi)$.
+
+\textbf{(iii)} Subgroup monotonicity $\kappa_{\BE}^{\cb}(\mathcal{L}_{\psi|_H}) \ge \kappa_{\BE}^{\cb}(\mathcal{L}_\psi)$ is immediate from \eqref{eq:kappa_gram} since $K|_H$ is a principal submatrix of $K$ (and $H \le G$ is amenable whenever $G$ is amenable). Next, $\ker(b) = \{g \in G : b(g) = 0\}$ is a subgroup of $G$ because $b(gh) = b(g) + \pi(g)b(h) = 0$ and $b(g^{-1}) = -\pi(g^{-1})b(g) = 0$ for $g, h \in \ker(b)$, and $b(g_1) = b(g_2) \iff \|b(g_1^{-1}g_2)\|^2 = \|b(g_2) - b(g_1)\|^2 = 0 \iff g_1^{-1}g_2 \in \ker(b)$, so $|b(G)| = [G : \ker(b)]$ identically. If $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) > 0$ and $r = \dim\spanop(b(G)) < \infty$, then for every finite subset $F \subset G$ with pairwise distinct images $V_F = b(F) \subset \R^r$, restricting $K$ to $F$ yields $\kappa_{\BE}^{\cb}(\mathcal{L}_{V_F}^{\mathrm{Schur}}) \ge \kappa_{\mathrm{Gram}}(K) > 0$. By the unconditional all-$r$ projective B\'ezout ceiling \cite[Thm.~3.1(iii)]{ErikssonC11}, $|V_F| \le 2^r$ for every such finite $F$, forcing $|b(G)| = [G : \ker(b)] \le 2^r$ (Lean Theorem~\texttt{amenable\_bezout\_index\_cap}). For any infinite amenable group with a proper finite-rank cocycle ($\ker(b)$ finite, hence $[G : \ker(b)] = \infty > 2^r$), necessarily $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) = 0$, and boundary linearization \cite[Rem.~2.2]{ErikssonC11} yields $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_\psi) = 0$ for every slowly varying $\Lambda$.
+\end{proof}
+
+\begin{remark}[Direct Non-Abelian Group-Algebra Audit and Non-Amenable Caveat]
+Zero-float \texttt{cert\_1} audits \eqref{eq:gamma12_group} and \eqref{eq:fourier_exact} directly in the non-abelian group algebras $\C[S_3]$ and $\C[Q_8]$ (verifying exact $\kappa = 1$ via $LDL^T$ over $\Q$). Note that for non-amenable $G$ (such as $\F_r$, $r \ge 2$), $\varepsilon$ is not continuous on $C^*_r(G)$ (so $\kappa_{\BE}^{\cb}$ on $C^*_r(G)$ could in principle exceed $\kappa_{\mathrm{Gram}}(K)$ on finite-rank cocycles with infinite orbits; see Open Problem~1), whereas on the full group $C^*$-algebra $C^*_{\max}(G)$ the character $\varepsilon$ is always continuous and \eqref{eq:fourier_exact}--\eqref{eq:amenable_bezout} hold unconditionally for \emph{every} discrete group $G$.
+\end{remark}
+
+\section{Universal Exact Curvature of All Coxeter Groups and Free Groups}\label{sec:coxeter_univ}
+
+Let $(W, S)$ be any Coxeter system (finite or infinite, $|S| \ge 1$) with Coxeter length $\ell(w)$, reflection set $T = \bigcup_{w \in W} w S w^{-1}$, and positive root/wall set $\Phi^+$ (identified bijectively with $T$ via $\alpha \leftrightarrow t_\alpha$). A positive weight function $\mathbf{w} : T \to \R_{>0}$ that is constant on $W$-conjugacy classes of reflections ($w_{u t u^{-1}} = w_t$) defines the \emph{weighted Coxeter length}
+\begin{equation}\label{eq:weighted_coxeter}
+\ell_{\mathbf{w}}(w) := \sum_{\alpha \in \Phi^+ : w^{-1}\alpha < 0} w_\alpha \qquad (w \in W),
+\end{equation}
+specializing to standard Coxeter length $\ell(w)$ when $w_\alpha \equiv 1$ (and to two-parameter short/long root weights $(w_S, w_L)$ on $B_n, C_n, F_4, G_2, I_2(2k)$). By the theorem of Bo\.zejko, Januszkiewicz, and Spatzier \cite{BJS1988}, $\ell_{\mathbf{w}}$ is symmetric and conditionally negative definite on \emph{every} Coxeter group $(W, S)$, realized by the orthogonal \emph{wall $1$-cocycle} $b_{\mathbf{w}} : W \to \ell^2(\Phi^+)$:
+\[
+\bigl(b_{\mathbf{w}}(w)\bigr)_\alpha := \sqrt{w_\alpha}\,\mathbf{1}_{w^{-1}\alpha < 0} \in \bigl\{0, \sqrt{w_\alpha}\bigr\} \qquad (\alpha \in \Phi^+),
+\]
+with orthogonal action $(\pi(u)f)_\alpha = \epsilon(u, \alpha) f_{u^{-1}\alpha}$ ($\epsilon(u, \alpha) = \pm 1$ according to whether $u^{-1}\alpha$ is positive or negative; wall-weight invariance $w_{u\alpha} = w_\alpha$ ensures $\pi(u)$ is orthogonal!). Similarly, on the free group $\F_r = \langle g_1, \dots, g_r\rangle$, standard word length $|w|$ is realized by the tree edge-indicator $1$-cocycle $b_{\mathrm{tree}} : \F_r \hookrightarrow \{0, 1\}^{E(\mathcal{T}_{2r})}$ into the unit hypercube of edges of the $2r$-regular Cayley tree $\mathcal{T}_{2r}$.
+
+\begin{theorem}[Universal Exact Entropic Ricci Curvature of All Coxeter Groups and Free Groups]\label{thm:coxeter_univ}
+Let $(W, S)$ be any Coxeter system (finite or infinite, $|S| \ge 1$) with conjugation-invariant positive wall weights $\mathbf{w} = (w_\alpha)_{\alpha \in \Phi^+}$ satisfying $w_{\min} := \min_{s \in S} w_s > 0$, and let $\mathcal{L}_{\ell_{\mathbf{w}}}(\lambda_w) = -\ell_{\mathbf{w}}(w)\lambda_w$ be the associated Fourier multiplier generator.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Universal all-$\Lambda$ Kubo--Ando curvature and $\CMLSI$:} On $L(W)$ for every finite Coxeter group $(W, S)$---and on $L(W)$ for every infinite Coxeter group $(W, S)$ and every free group $\F_r$ ($r \ge 1$, $w_{\min} = 1$) via finite-wall restriction on $\C[W]$ and normal extension---$\mathcal{L}_{\ell_{\mathbf{w}}}$ satisfies
+\begin{equation}\label{eq:coxeter_ge}
+\GE_\Lambda^{\cb}\bigl(w_{\min}, \infty\bigr) \quad (\forall\text{ symmetric Kubo--Ando mean } \Lambda), \qquad \CMLSI\bigl(\mathcal{L}_{\ell_{\mathbf{w}}}\bigr) \ge 2 w_{\min}.
+\end{equation}
+In particular, standard Coxeter length $\ell(w)$ satisfies $\GE_\Lambda^{\cb}(1, \infty)$ and $\CMLSI(\mathcal{L}_\ell) \ge 2$ universally across \emph{all} Coxeter groups $(W, S)$ and \emph{all} free groups $\F_r$.
+\item \textbf{Exact sharpness $\kappa = w_{\min}$:} Whenever $(W, S)$ is finite or amenable (or on $C^*_{\max}(W)$ for any Coxeter group, and on every finite ball $B_R(\F_r)$ of radius $R \ge 1$), the self-adjoint simple-reflection witness $X = \lambda_s = X^*$ ($s \in S$ with $w_s = w_{\min}$) saturates the upper bound, giving exact equality
+\begin{equation}\label{eq:coxeter_exact}
+\kappa_{\CM,\Lambda}^{\cb}\bigl(\mathcal{L}_{\ell_{\mathbf{w}}}\bigr) = \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{\ell_{\mathbf{w}}}\bigr) = \kappa_{\BE}^{\sa}\bigl(\mathcal{L}_{\ell_{\mathbf{w}}}\bigr) = w_{\min} = \min_{s \in S} w_s
+\end{equation}
+(for every symmetric $\Lambda$ slowly varying at $0^+$, including $\Lambda_{\log}$; and exact $\kappa = 1$ for standard $\ell(w)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} First suppose $W$ is finite, so $N := |\Phi^+| < \infty$. The wall cocycle $b_{\mathbf{w}}$ embeds $W$ injectively as a subset $V = b_{\mathbf{w}}(W) \subseteq B_{\mathbf{w}} := \prod_{\alpha=1}^N \{0, \sqrt{w_\alpha}\} \subset \R^N$. The orthogonal box $B_{\mathbf{w}}$ admits the exact diagonal edge-symmetric operator SOS $L_{uv} = \sum_{\alpha : b(u)_\alpha \neq b(v)_\alpha} e_\alpha e_\alpha^T$ with constant $\min_{1 \le \alpha \le N} w_\alpha = \min_{s \in S} w_s = w_{\min}$ (since every reflection $t \in T$ is conjugate to some simple reflection $s \in S$, so $\{w_\alpha : \alpha \in \Phi^+\} = \{w_s : s \in S\}$) \cite[Thm.~5.1(iii)]{ErikssonC11}. By hereditary subset lifting \cite[Thm.~6.1(i)]{ErikssonC12}, the subset $V = b_{\mathbf{w}}(W) \subseteq B_{\mathbf{w}}$ inherits the exact same edge-symmetric SOS with constant $w_{\min}$, proving $\GE_\Lambda^{\cb}(w_{\min}, \infty)$ and $\CMLSI(\mathcal{L}_{b_{\mathbf{w}}(W)}^{\mathrm{Schur}}) \ge 2 w_{\min}$ for every symmetric Kubo--Ando mean $\Lambda$. Comultiplication transference (Theorem~\ref{thm:fourier_bezout}(i)) immediately yields \eqref{eq:coxeter_ge} on $L(W)$.
+
+For an infinite Coxeter group $(W, S)$ (or free group $\F_r$), let $F \subset W$ be any finite subset supporting $X, \rho \in \C[W] \otimes M_k(\C)$. Since $F$ is finite, only finitely many walls $U_F := \bigcup_{w \in F} \{\alpha \in \Phi^+ : w^{-1}\alpha < 0\}$ (resp.\ finitely many tree edges $E_F \subset E(\mathcal{T}_{2r})$) are crossed by elements of $F$, so $b_{\mathbf{w}}(F) \subset \prod_{\alpha \in U_F} \{0, \sqrt{w_\alpha}\}$ embeds inside a finite-dimensional orthogonal box of side lengths $\ge \sqrt{w_{\min}}$. On the corresponding finite-dimensional commutative algebra of wall derivations $\delta_\alpha(\lambda_w) = i\sqrt{w_\alpha}\mathbf{1}_{w^{-1}\alpha < 0}\,\lambda_w$ lifted via the coaction $\Delta : L(W) \to L(W) \bar{\otimes} \mathcal{B}(\ell^2(W))$ ($\Delta(\lambda_w) = \lambda_w \otimes U_w$), the exact finite-box binary edge projectors $L_{uv} = \sum_{\alpha \in U_F : b(u)_\alpha \neq b(v)_\alpha} e_\alpha e_\alpha^T$ satisfy the weighted harmonic-mean resolvent SOS $\mathcal{B}_{H_s}(\rho, X) \ge w_{\min}\,\mathcal{A}_{H_s}(\rho, X)$ with constant $w_{\min}$ completely independent of $|F|$ and $|U_F|$. Passing to the normal limit over finite supports yields $\GE_\Lambda^{\cb}(w_{\min}, \infty)$ and $\CMLSI \ge 2 w_{\min}$ on $L(W)$ and $L(\F_r)$ \cite{WirthZhang2021,BrannanGaoJunge2022}.
+
+\textbf{(ii)} Pick a simple generator $s \in S$ achieving $w_s = w_{\min}$. Since $s^2 = e$, the element $X := \lambda_s \in \C[W]$ is \emph{self-adjoint} ($X^* = \lambda_{s^{-1}} = \lambda_s = X$) and crosses solely the simple wall $\alpha_s$, so $\ell_{\mathbf{w}}(s) = w_s = w_{\min}$ and $K(s, s) = w_{\min}$. Evaluating \eqref{eq:gamma12_group} on the trivial character $\varepsilon$ gives $\varepsilon(\Gamma_1(X, X)) = K(s, s) = w_{\min}$ and $\varepsilon(\Gamma_2(X, X)) = K(s, s)^2 = w_{\min}^2$, forcing $\kappa_{\BE}^{\sa}(\mathcal{L}_{\ell_{\mathbf{w}}}) \le w_{\min}^2 / w_{\min} = w_{\min}$ (Lean Theorem~\texttt{weighted\_coxeter\_min\_weight}). Combining with (i) and boundary linearization $\kappa_{\CM,\Lambda}^{\cb} \le \kappa_{\BE}^{\cb}$ proves \eqref{eq:coxeter_exact} (certified over $\Q$ in \texttt{cert\_2} for $I_2(2)$--$I_2(6)$, weighted $B_2$ with $(w_S, w_L) = (2, 5)$, and weighted $G_2$ with $(w_S, w_L) = (3, 7)$).
+\end{proof}
+
+\section{Exact Diagonal Rank-2 Plane Additivity Law for All Finite Coxeter Groups}\label{sec:rank2_law}
+
+Theorem~\ref{thm:coxeter_univ} shows that the \emph{global minimum} curvature of every finite Coxeter group $(W, S)$ under standard length $\ell(w)$ equals $1$, attained along every simple wall $\alpha \in \Delta$. Remarkably, however, non-simple roots $\alpha \in \Phi^+ \setminus \Delta$ exhibit \emph{strictly larger} directional Bakry--\'Emery curvatures governed by a universal, exactly diagonal rank-$2$ plane law.
+
+Recall from the dual variational characterization \cite[Thm.~2.1]{ErikssonC11} that for $V = b(W) \subset \{0, 1\}^{\Phi^+}$ ($N = |\Phi^+|$, centered at $b(e) = 0$, $K = V V^T$), the directional curvature in direction $e \in \R^{\Phi^+} \setminus \{0\}$ is $\kappa(e) = \|e\|^2 / \|S^*(e)\|_{\HS}^2$, where
+\[
+S^*(e) := \arg\min\Bigl\{\|S\|_{\HS}^2 : S \in \Sym^2(\R^{\Phi^+}),\; \langle b(w), S b(w)\rangle = \langle e, b(w)\rangle \;\forall w \in W\Bigr\}.
+\]
+Writing $\Omega_W \in \Sym^2(\R^{\Phi^+})$ for the exact positive-definite Gram matrix $\Omega_W := V^T (K \circ K)^+ V$ (so $\|S^*(e)\|_{\HS}^2 = e^T \Omega_W e$ and $\kappa_{\BE}^{\cb}(\mathcal{L}_\ell) = \lambda_{\min}(\Omega_W^{-1})$), we now determine $\Omega_W^{-1}$ in complete closed form for \emph{every} finite Coxeter group $(W, S)$.
+
+For each positive root $\alpha \in \Phi^+$, let $\mathcal{P}_2(\alpha)$ denote the set of all rank-$2$ root planes $P = \spanop(\alpha, \gamma) \cap \Phi$ ($\gamma \in \Phi^+ \setminus \{\alpha\}$) with $m_P := |P^+| \ge 3$ ($P^+ := P \cap \Phi^+$). In each such $2$-plane $P$, the $m_P$ positive roots $P^+$ are canonically linearly ordered by polar angle inside the positive half-plane as $\gamma_1 \prec_P \gamma_2 \prec_P \dots \prec_P \gamma_{m_P}$ (unique up to full reversal, which preserves $(k-1)(m_P - k)$). Denote by $k_P(\alpha) \in \{1, \dots, m_P\}$ the position of $\alpha$ in this ordering.
+
+\begin{theorem}[Exact Diagonal Rank-$2$ Plane Additivity Law for All Finite Coxeter Groups]\label{thm:rank2_law}
+Let $(W, S)$ be any finite Coxeter group with positive root system $\Phi^+$ ($N = |\Phi^+|$) and standard wall cocycle $b : W \hookrightarrow \{0, 1\}^{\Phi^+}$. Then the directional Bakry--\'Emery curvature tensor $\Omega_W^{-1} = \bigl(V^T (K \circ K)^+ V\bigr)^{-1} \in \Sym^2(\R^{\Phi^+})$ is \emph{strictly diagonal} in the positive-root basis $\Phi^+$, with exact closed-form entries
+\begin{equation}\label{eq:rank2_plane_law}
+\bigl(\Omega_W^{-1}\bigr)_{\alpha,\beta} \;=\; \delta_{\alpha\beta}\,\kappa_\alpha, \qquad \kappa_\alpha \;:=\; 1 + \sum_{P \in \mathcal{P}_2(\alpha)} \frac{2\,\bigl(k_P(\alpha) - 1\bigr)\bigl(m_P - k_P(\alpha)\bigr)}{m_P}.
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Simple-wall characterization of the minimum:} $\kappa_\alpha \ge 1$ for all $\alpha \in \Phi^+$, with $\kappa_\alpha = 1$ \emph{if and only if} $\alpha \in \Delta$ is a simple root (since a positive root is non-simple iff it lies strictly inside the positive cone of some rank-$2$ plane $P \in \mathcal{P}_2(\alpha)$).
+\item \textbf{Dihedral groups $I_2(m)$ ($m \ge 2$):} $\Omega_{I_2(m)}^{-1} = \diag\bigl(1 + \frac{2(k-1)(m-k)}{m}\bigr)_{k=1}^m$, with exact peak directional curvature $\frac{m}{2}$ for even $m$ and $\frac{m^2+1}{2m}$ for odd $m$.
+\item \textbf{Simply-laced groups ($A_n, D_n, E_6, E_7, E_8$):} Every non-orthogonal rank-$2$ plane has type $A_2$ ($m_P = 3$, $k_P = 2$, contributing $+\frac{2}{3}$), so $\kappa_\alpha = 1 + \frac{2}{3}\,p(\alpha)$, where $p(\alpha) = \#\{\{\beta, \gamma\} \subset \Phi^+ : \beta + \gamma = \alpha\}$. For $A_n = S_{n+1}$, $p(\alpha) = \htop(\alpha) - 1$ gives $\kappa_\alpha = \frac{2\htop(\alpha) + 1}{3}$ (peak $\frac{2n+1}{3}$); for $W(D_4)$, the $12$ positive roots have spectrum $\{1^4, (\frac{5}{3})^3, (\frac{7}{3})^3, 3^1, (\frac{11}{3})^1\}$.
+\item \textbf{Non-simply-laced groups ($B_n, C_n, F_4, G_2$):} Planes of types $A_2$, $B_2$, and $G_2$ contribute $+\frac{2}{3}$, $+1$, and $\{+\frac{4}{3}, +2\}$ additively. For $W(F_4)$ ($|W| = 1{,}152$, $|\Phi^+| = 24$, $50$ non-orthogonal planes $= 32\,A_2 + 18\,B_2$), both the highest long root $(1,1,0,0)$ and highest short root $(1,0,0,0)$ lie in $4$ planes of type $A_2$ and $3$ planes of type $B_2$, achieving exact peak directional curvature $1 + 4\cdot\frac{2}{3} + 3\cdot 1 = \frac{20}{3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any rank-$2$ plane $P \in \mathcal{P}_2(\alpha)$ with ordered positive roots $\gamma_1 \prec_P \dots \prec_P \gamma_{m_P}$ and $\alpha = \gamma_k$ ($k = k_P(\alpha)$), define for each triple $1 \le i < k < j \le m_P$ the elementary biconvex symmetric matrix
+\[
+B_{i,k,j}^{(P)} := \frac{1}{2}\bigl(E_{\gamma_i \alpha} + E_{\alpha \gamma_i} + E_{\alpha \gamma_j} + E_{\gamma_j \alpha} - E_{\gamma_i \gamma_j} - E_{\gamma_j \gamma_i}\bigr) \in \Sym^2(\R^{\Phi^+}),
+\]
+and assemble the plane interpolant and global interpolant
+\begin{equation}\label{eq:M_alpha_def}
+M_k^{(P)} := E_{\alpha\alpha} + \frac{2}{m_P}\sum_{1 \le i < k < j \le m_P} B_{i,k,j}^{(P)}, \qquad
+M_\alpha := E_{\alpha\alpha} + \sum_{P \in \mathcal{P}_2(\alpha)} \bigl(M_{k_P(\alpha)}^{(P)} - E_{\alpha\alpha}\bigr).
+\end{equation}
+Set $S^*(\alpha) := \kappa_\alpha^{-1} M_\alpha$. We establish \eqref{eq:rank2_plane_law} in four self-contained steps.
+
+\textbf{Step 1 (Exact interpolation on all of $W$).} By Dyer--Bj\"orner biconvexity of Coxeter inversion sets \cite{Dyer1990}, for every $w \in W$ and every rank-$2$ plane $P$, the restriction $b(w)|_{P^+} \in \{0, 1\}^{m_P}$ is a prefix or suffix of $(\gamma_1, \dots, \gamma_{m_P})$. Hence for every $1 \le i < k < j \le m_P$, the triple $(x_i, x_k, x_j) = (b(w)_{\gamma_i}, b(w)_\alpha, b(w)_{\gamma_j}) \in \{0, 1\}^3$ is never $(0, 1, 0)$ or $(1, 0, 1)$, which implies identically $x_i x_k + x_k x_j - x_i x_j = x_k$ (Lean Theorem~\texttt{coxeter\_\allowbreak biconvex\_\allowbreak triple\_\allowbreak identity}). Therefore $\langle b(w), B_{i,k,j}^{(P)} b(w)\rangle = b(w)_\alpha$ for every triple, so $\langle b(w), M_\alpha b(w)\rangle = \bigl(1 + \sum_{P \in \mathcal{P}_2(\alpha)} \frac{2(k_P-1)(m_P-k_P)}{m_P}\bigr) b(w)_\alpha = \kappa_\alpha b(w)_\alpha$, proving $\langle b(w), S^*(\alpha) b(w)\rangle = b(w)_\alpha$ for all $w \in W$.
+
+\textbf{Step 2 (Exact Hilbert--Schmidt norm $\|M_\alpha\|_{\HS}^2 = \kappa_\alpha$).} In $M_k^{(P)} - E_{\alpha\alpha}$, the nonzero entries are $\frac{m_P - k}{m_P}$ on $(\gamma_i, \alpha)$ and $(\alpha, \gamma_i)$ ($i < k$), $\frac{k-1}{m_P}$ on $(\alpha, \gamma_j)$ and $(\gamma_j, \alpha)$ ($j > k$), and $-\frac{1}{m_P}$ on $(\gamma_i, \gamma_j)$ and $(\gamma_j, \gamma_i)$ ($i < k < j$). Two distinct planes $P_1 \neq P_2 \in \mathcal{P}_2(\alpha)$ intersect solely in $\R\alpha$, so their off-diagonal supports $M_{k_{P_1}}^{(P_1)} - E_{\alpha\alpha}$ and $M_{k_{P_2}}^{(P_2)} - E_{\alpha\alpha}$ are strictly disjoint. Summing squared entries yields (Lean Theorem~\texttt{dihedral\_interpolant\_hs\_norm}):
+\[
+\|M_\alpha\|_{\HS}^2 = 1 + \sum_{P \in \mathcal{P}_2(\alpha)} \frac{2(k_P-1)(m_P-k_P)^2 + 2(m_P-k_P)(k_P-1)^2 + 2(k_P-1)(m_P-k_P)}{m_P^2} = \kappa_\alpha.
+\]
+Thus $\|S^*(\alpha)\|_{\HS}^2 = \kappa_\alpha^{-1}$.
+
+\textbf{Step 3 (Exact pairwise orthogonality $\langle M_\alpha, M_\beta\rangle_{\HS} = 0$ for all $\alpha \neq \beta$).} Fix distinct roots $\alpha \neq \beta \in \Phi^+$. They span a unique rank-$2$ root plane $P = \spanop(\alpha, \beta) \cap \Phi$ of size $m = |P^+|$. Because every off-diagonal pair $(\gamma, \delta)$ in the support of $M_\alpha$ spans a plane containing $\alpha$ and every pair in $M_\beta$ spans a plane containing $\beta$, any shared entry $(\gamma, \delta)$ must lie inside the unique plane $P$ (for $m = 2$, $P \notin \mathcal{P}_2(\alpha)$ so the supports are disjoint). For $m \ge 3$, ordering $P^+$ so that $\alpha = \gamma_k$ and $\beta = \gamma_l$ with $1 \le k < l \le m$, the four overlapping entry blocks of $M_k^{(P)}$ and $M_l^{(P)}$ are:
+\begin{itemize}[nosep]
+\item $(\gamma_k, \gamma_l)$ and $(\gamma_l, \gamma_k)$: $+2\frac{(k-1)(m-l)}{m^2}$;
+\item $(\gamma_i, \gamma_l)$ and $(\gamma_l, \gamma_i)$ ($1 \le i < k$): $-2(k-1)\frac{m-l}{m^2}$;
+\item $(\gamma_k, \gamma_j)$ and $(\gamma_j, \gamma_k)$ ($l < j \le m$): $-2(m-l)\frac{k-1}{m^2}$;
+\item $(\gamma_i, \gamma_j)$ and $(\gamma_j, \gamma_i)$ ($i < k < l < j$): $+2\frac{(k-1)(m-l)}{m^2}$.
+\end{itemize}
+Their sum vanishes identically: $\langle M_\alpha, M_\beta\rangle_{\HS} = \frac{2(k-1)(m-l)}{m^2}(1 - 1 - 1 + 1) = 0$ (Lean Theorem~\texttt{dihedral\_interpolant\_orthogonality\_zero}).
+
+\textbf{Step 4 (Exact optimality $M_\alpha \in \spanop\{b(w) b(w)^T : w \in W\}$).} To conclude that $S^*(\alpha) = \kappa_\alpha^{-1} M_\alpha$ is the unique minimum-norm interpolant (and hence $\Omega_W = \diag(\kappa_\alpha^{-1})$), it suffices by Hilbert-space duality in $\Sym^2(\R^{\Phi^+})$ to verify $\langle M_\alpha, Q\rangle_{\HS} = 0$ for every $Q \in \Sym^2(\R^{\Phi^+})$ satisfying $\langle b(w), Q b(w)\rangle = 0$ for all $w \in W$. Let $Q$ be any such quadratic form.
+
+First, for any $\alpha \in \Phi^+$ and any pair of adjacent chambers $(w_-, w_+)$ separated solely by the wall $H_\alpha$ ($b(w_+) = b(w_-) + e_\alpha$), subtracting $\langle b(w_+), Q b(w_+)\rangle - \langle b(w_-), Q b(w_-)\rangle = 0$ gives $Q_{\alpha\alpha} + 2\sum_{\gamma \neq \alpha} Q_{\alpha\gamma} b(w_-)_\gamma = 0$. Adding the corresponding identity for the antipodal pair $(w_0 w_+, w_0 w_-)$ (where $w_0$ is the longest element of $W$, so $b(w_0 w) = \mathbf{1} - b(w)$ and $b(w_0 w_+)_\gamma = 1 - b(w_-)_\gamma$ for all $\gamma \neq \alpha$) eliminates $b(w_-)$ and yields (Lean Theorem~\texttt{antipodal\_row\_sum\_and\_orth\_vanishing}):
+\begin{equation}\label{eq:Q_row_sum}
+Q_{\alpha\alpha} + \sum_{\gamma \neq \alpha} Q_{\alpha\gamma} = 0 \qquad \forall\,\alpha \in \Phi^+.
+\end{equation}
+
+Second, for any rank-$2$ plane $P$ containing $\alpha$ ($m = |P^+| \ge 2$), choose a codimension-$2$ facet $F_P$ of the Coxeter arrangement on $\bigcap_{\gamma \in P^+} H_\gamma$. The $2m$ chambers incident to $F_P$ have wall vectors $b_0 + b_P(u)$ ($u \in I_2(m)$), where $b_0 \in \{0, 1\}^{\Phi^+ \setminus P^+}$ is fixed and disjoint from $P^+$, and $b_P(u)$ runs over the prefixes $p_r = \sum_{i=1}^r e_{\gamma_i}$ ($0 \le r \le m$) and suffixes $q_s = \sum_{j=s}^m e_{\gamma_j}$ ($1 \le s \le m+1$).
+\begin{itemize}[nosep]
+\item If $m = 2$ ($P^+ = \{\alpha, \gamma\}$ with $\alpha \perp \gamma$), taking the second difference over the four chambers $\{b_0, b_0 + e_\alpha, b_0 + e_\gamma, b_0 + e_\alpha + e_\gamma\}$ gives $2 Q_{\alpha\gamma} = 0$, hence $Q_{\alpha\gamma} = 0$ (Lean Theorem~\texttt{antipodal\_row\_sum\_and\_orth\_vanishing}).
+\item If $m \ge 3$ ($\alpha = \gamma_k$), consider the $6$-chamber linear combination around $F_P$ with weights $(c_1, \dots, c_6) = (m - k + 1, -(m - k), k, -(k - 1), -1, -1)$ on the six chambers $b_0 + p_k$, $b_0 + p_{k-1}$, $b_0 + q_k$, $b_0 + q_{k+1}$, $b_0 + \mathbf{1}_P$, and $b_0 + 0$ (where $p_0 = q_{m+1} = 0$, $p_m = q_1 = \mathbf{1}_P$). Since $\sum_{a=1}^6 c_a = 0$, $\sum_{a=1}^6 c_a b_P(u_a) = m e_\alpha$, and $\sum_{a=1}^5 c_a b_P(u_a) b_P(u_a)^T = m M_k^{(P)}$ identically across all six coordinate blocks (Lean Theorems~\texttt{dihedral\_five\_element\_span\_blocks} and \texttt{six\_chamber\_facet\_cancellation}), evaluating $\sum_{a=1}^6 c_a \langle b_0 + b_P(u_a), Q(b_0 + b_P(u_a))\rangle = 0$ yields
+\[
+m\,\langle M_k^{(P)}, Q\rangle_{\HS} + 2 m\, (Q b_0)_\alpha = 0 \implies \langle M_k^{(P)}, Q\rangle_{\HS} + 2(Q b_0)_\alpha = 0.
+\]
+On the other hand, subtracting the adjacent-chamber pairs $(b_0 + p_{k-1}, b_0 + p_k)$ and $(b_0 + q_{k+1}, b_0 + q_k)$ (both separated solely by $H_\alpha$) gives $Q_{\alpha\alpha} + 2(Q b_0)_\alpha + 2\sum_{i < k} Q_{\alpha\gamma_i} = 0$ and $Q_{\alpha\alpha} + 2(Q b_0)_\alpha + 2\sum_{j > k} Q_{\alpha\gamma_j} = 0$. Averaging these two equations yields $2(Q b_0)_\alpha = -Q_{\alpha\alpha} - \sum_{\gamma \in P^+ \setminus \{\alpha\}} Q_{\alpha\gamma}$, and substituting above gives
+\[
+\bigl\langle M_k^{(P)} - E_{\alpha\alpha},\; Q\bigr\rangle_{\HS} = \sum_{\gamma \in P^+ \setminus \{\alpha\}} Q_{\alpha\gamma}.
+\]
+\end{itemize}
+Finally, since the rank-$2$ planes $P$ containing $\alpha$ partition $\Phi^+ \setminus \{\alpha\}$ and $Q_{\alpha\gamma} = 0$ for all orthogonal pairs ($m_P = 2$), summing over all $P \in \mathcal{P}_2(\alpha)$ and applying \eqref{eq:Q_row_sum} yields
+\[
+\langle M_\alpha, Q\rangle_{\HS} = Q_{\alpha\alpha} + \sum_{P \in \mathcal{P}_2(\alpha)} \sum_{\gamma \in P^+ \setminus \{\alpha\}} Q_{\alpha\gamma} = Q_{\alpha\alpha} + \sum_{\gamma \neq \alpha} Q_{\alpha\gamma} = 0.
+\]
+This completes the proof of \eqref{eq:rank2_plane_law}. Parts (i)--(iv) follow immediately by specializing the rank-$2$ plane counts (Lean Theorems~\texttt{dihedral\_\allowbreak directional\_\allowbreak curvature\_\allowbreak min\_iff}--\texttt{d4\_f4\_\allowbreak highest\_\allowbreak root\_\allowbreak curvatures}, verified completely over $\Q$ in \texttt{cert\_3} on $A_2, A_3, B_2, B_3, W(D_4)$, and all $1{,}152$ elements of $W(F_4)$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_coxeter_rank2_plane_law.pdf}
+\caption{\textbf{(a)} Exact parabolic directional curvature profile $(\Omega_{I_2(m)}^{-1})_{kk} = 1 + \frac{2(k-1)(m-k)}{m}$ for dihedral Coxeter groups $I_2(m)$ ($m = 3, 4, 6, 8, 12$), attaining the universal minimum $\kappa = 1$ solely at the simple walls ($k = 1, m$) and peaking at $\frac{m}{2}$ ($m$ even) or $\frac{m^2+1}{2m}$ ($m$ odd). \textbf{(b)} Exact diagonal spectrum of $\Omega_W^{-1} = \diag(\kappa_\alpha)$ across $A_3 = S_4$, $B_3$, $W(D_4)$ ($192$ elements, peak $\frac{11}{3}$), and $W(F_4)$ ($1{,}152$ elements, $24$ positive roots, $50$ rank-$2$ planes $= 32\,A_2 + 18\,B_2$, peak $\frac{20}{3}$), certified over $\Q$ in \texttt{cert\_3}.}
+\label{fig:coxeter_law}
+\end{figure}
+
+\section{Crystallographic Order-5 Obstruction and Kleinian \texorpdfstring{$\mathrm{SU}(2)$--$\mathrm{SO}(3)$}{SU(2)-SO(3)} Dichotomy}\label{sec:kleinian}
+
+We now apply Theorem~\ref{thm:fourier_bezout} to central character Fourier multipliers $\psi_\pi(g) := d_\pi - \operatorname{Re}\Tr(\pi(g)) = \frac{1}{2}\|\pi(g) - I_{d_\pi}\|_{\HS}^2$ associated with faithful unitary or orthogonal representations $\pi$ of finite subgroups of $\SU(2)$, $\SO(3)$, and $\OO(2)$. Because $\psi_\pi$ is central, Theorem~\ref{thm:fourier_bezout}(ii) guarantees $\kappa_{\BE}^{\sa}(\mathcal{L}_{\psi_\pi}) = \kappa_{\BE}^{\PPT}(\mathcal{L}_{\psi_\pi}) = \kappa_{\BE}^{\cb}(\mathcal{L}_{\psi_\pi}) = \kappa_{\mathrm{Gram}}(K_\pi)$.
+
+\begin{theorem}[Crystallographic Order-$5$ Obstruction and Complete $\SU(2)$--$\SO(3)$--$\OO(2)$ Dichotomy]\label{thm:kleinian}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Universal crystallographic order-$5$ planar obstruction:} Let $\pi : G \to \mathrm{U}(d)$ be a unitary representation of a finite (or amenable) group $G$, with central character multiplier $\psi_\pi(g) = \frac{1}{2}\|\pi(g) - I_d\|_{\HS}^2$. Suppose $G$ contains an element $g$ of order $m \ge 5$ whose spectrum on $\C^d$ consists exclusively of $\{1, e^{i\theta}, e^{-i\theta}\}$ for a single primitive $m$-th root of unity $e^{i\theta}$ (which holds for \emph{every} element of order $m \ge 5$ in $\OO(2)$, $\SO(3)$, and $\SU(2)$). Then the cyclic subgroup $\langle g\rangle \cong C_m$ maps onto the $m$ vertices of a regular $m$-gon inside an affine $2$-plane, forcing
+\begin{equation}\label{eq:order5_collapse}
+\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_{\psi_\pi}) = \kappa_{\BE}^{\cb}(\mathcal{L}_{\psi_\pi}) = \kappa_{\BE}^{\sa}(\mathcal{L}_{\psi_\pi}) = 0
+\end{equation}
+for every symmetric Kubo--Ando mean $\Lambda$ slowly varying at $0^+$.
+\item \textbf{Complete Kleinian ADE classification in $\SU(2)$:} For the fundamental character multiplier $\psi_{\mathrm{fund}}(g) = 2 - \Tr(g) = \|q(g) - 1\|_{\HH}^2$ on any finite subgroup $G \subset \SU(2)$ (identifying $\SU(2) \cong S^3 \subset \HH \cong \R^4$),
+\begin{equation}\label{eq:su2_ade}
+\kappa_{\BE}^{\cb}(\mathcal{L}_{\psi_{\mathrm{fund}}}) > 0 \iff G \in \bigl\{C_1,\; C_2,\; C_3,\; C_4,\; Q_8 = 2D_2\bigr\}.
+\end{equation}
+On the four nontrivial survivors, exact universal Kubo--Ando equality $\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = \kappa_{\BE}^{\sa}$ holds with values $C_2 \mapsto 4$, $C_3 \mapsto \frac{5}{2}$, $C_4 \mapsto 2$, and $Q_8 = \beta_4 \mapsto 1$ ($\CMLSI \ge 2$); thus $Q_8$ is the \emph{unique} finite non-abelian subgroup of $\SU(2)$ with strictly positive fundamental-character curvature. Every other finite subgroup ($C_{n\ge 5}$, binary dihedral $2D_{n\ge 3}$, binary tetrahedral $2T$, binary octahedral $2O$, binary icosahedral $2I$) and $\SU(2)$ itself satisfy $\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = 0$.
+\item \textbf{Complete $\OO(2)$ and $\SO(3)$ dichotomy (polyhedral revival vs.\ icosahedral collapse):} For the standard orthogonal character multiplier $\psi_{\mathrm{std}}(g) = \frac{1}{2}\|g - I\|_{\HS}^2$ on finite subgroups of $\OO(2)$ and $\SO(3)$:
+\begin{itemize}[nosep]
+\item In $\OO(2)$, dihedral $D_n$ satisfies $\kappa_{\BE}^{\cb} > 0 \iff n \in \{2, 3, 4\}$, with exact curvatures $D_2 \mapsto 2$, $D_3 \mapsto \frac{3}{2}$, $D_4 \mapsto 1$, and $D_{n\ge 5} \mapsto 0$.
+\item In $\SO(3)$, the crystallographic quotients $A_4 = 2T/\{\pm 1\}$ and $S_4 = 2O/\{\pm 1\}$ revive strictly positive curvature with exact values $\kappa_{\BE}^{\cb}(A_4) = \frac{5}{3}$ and $\kappa_{\BE}^{\cb}(S_4) = \frac{7}{6}$ (whereas their double covers $2T, 2O \subset \SU(2)$ collapsed by order doubling $3 \to 6 > 4$), while the icosahedral group $A_5 = 2I/\{\pm 1\}$ still collapses identically to $\kappa_{\CM,\Lambda}^{\cb}(A_5) = \kappa_{\BE}^{\cb}(A_5) = 0$ via $C_5 \subset A_5$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} Diagonalizing $\pi(g)$ on $\C^d$, all eigenvalues equal $1$, $e^{i\theta}$, or $e^{-i\theta}$ ($\theta = 2\pi k/m$ with $\gcd(k, m) = 1$). Consequently, $\pi(g^j) - I_d = (\cos(j\theta) - 1) A + \sin(j\theta) B$ lies inside the $2$-dimensional real subspace $\spanop\{A, B\} \subset M_d(\C)$ for all $j = 0, \dots, m - 1$, where $A$ and $B$ are orthogonal in Hilbert--Schmidt norm with $\|A\|_{\HS} = \|B\|_{\HS} > 0$. Thus $b(\langle g\rangle)$ consists of the $m$ vertices of a regular $m$-gon in $\R^2$. Since $m \ge 5 > 2^2 = 4$ (Lean Theorem~\texttt{crystallographic\_order5\_obstruction}), the $2$D B\'ezout ceiling (Theorem~\ref{thm:fourier_bezout}(iii)) gives $\kappa_{\BE}^{\cb}(\mathcal{L}_{\psi_\pi|_{\langle g\rangle}}) = 0$, and subgroup monotonicity yields $\kappa_{\BE}^{\cb}(\mathcal{L}_{\psi_\pi}) \le \kappa_{\BE}^{\cb}(\mathcal{L}_{\psi_\pi|_{\langle g\rangle}}) = 0$.
+
+\textbf{(ii)} Under $\SU(2) \cong \{q \in \HH : \|q\| = 1\} \subset \R^4$, $\psi_{\mathrm{fund}}(q) = 2 - 2\operatorname{Re}(q) = \|q - 1\|_{\R^4}^2$, so the $1$-cocycle is $b(q) = q - 1 \in \R^4$ with $r \le 4$. Every nontrivial element $q \in \SU(2)$ has eigenvalues $\{e^{i\theta}, e^{-i\theta}\}$, so (i) immediately forces $\kappa_{\BE}^{\cb} = 0$ whenever $G$ contains an element of order $\ge 5$: this eliminates $C_n$ ($n \ge 5$), $2D_n$ ($n \ge 3$, containing $C_{2n}$ of order $2n \ge 6$), $2T$ (containing order-$6$ elements such as $\frac{1+i+j+k}{2}$, and also violating $|2T| = 24 > 2^4 = 16$), $2O$ (order-$8$ elements and $|2O| = 48 > 16$), and $2I$ (order-$10$ elements and $|2I| = 120 > 16$) (Lean Theorems~\texttt{amenable\_bezout\_index\_cap}, \texttt{crystallographic\_order5\_obstruction}, and \texttt{double\_cover\_order\_doubling}; explicit zero-curvature witnesses certified over $\Q$ for $C_6, 2T$ and over $\Q(\sqrt{5})$ for $C_5$ in \texttt{cert\_4}). Conversely, the remaining finite subgroups of $\SU(2)$ are precisely $C_1, C_2, C_3, C_4$, and $Q_8 = 2D_2$:
+\begin{itemize}[nosep]
+\item $C_2 = \{\pm 1\}$ is a segment of length $2$ ($K_2$ with $L^2 = 4$): exact $\kappa_{\CM,\Lambda}^{\cb} = 4$;
+\item $C_3$ is an equilateral triangle of side $L^2 = 3$ ($K_3$): exact $\kappa_{\CM,\Lambda}^{\cb} = \frac{5}{6}\cdot 3 = \frac{5}{2}$;
+\item $C_4 = \{\pm 1, \pm i\}$ is a square of side $L^2 = 2$ ($Q_2$): exact $\kappa_{\CM,\Lambda}^{\cb} = 2$;
+\item $Q_8 = \{\pm 1, \pm i, \pm j, \pm k\} = \beta_4 \subset \R^4$ is the unit $4$-dimensional cross-polytope, which admits the exact edge-symmetric Kubo--Ando SOS $L_{ij} = I_4$ (antipodal) and $L_{ij} = \frac{1}{2}(I_4 - u_i u_j^T - u_j u_i^T)$ (orthogonal) with $\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = \frac{4}{4} = 1$ and $\CMLSI \ge 2$ \cite[Thm.~5.1(iii)]{ErikssonC11} (verified via exact $32 \times 32$ $LDL^T$ in \texttt{cert\_4} and Lean Theorem~\texttt{su2\_five\_survivors\_exact}).
+\end{itemize}
+
+\textbf{(iii)} In $\OO(2)$, $D_n$ contains the cyclic rotation subgroup $C_n$ (eliminating all $n \ge 5$ by (i)), while for $D_2, D_3, D_4$ exact rational $LDL^T$ plus saturating nullvectors in \texttt{cert\_5} certify $\kappa_{\BE}^{\cb} = 2, \frac{3}{2}, 1$. In $\SO(3)$, every rotation has spectrum $\{1, e^{i\theta}, e^{-i\theta}\}$, so $A_5$ (containing $C_5$) collapses to $0$ by (i), whereas $A_4$ (element orders $\{1, 2, 3\}$) and $S_4$ (element orders $\{1, 2, 3, 4\}$) evade the order-$5$ obstruction and live in $\R^9$ ($|A_4| = 12, |S_4| = 24 \ll 2^9 = 512$); exact rational $LDL^T$ and saturating witnesses over the integer rotation matrices in \texttt{cert\_5} certify $\kappa_{\BE}^{\cb}(A_4) = \frac{5}{3}$ and $\kappa_{\BE}^{\cb}(S_4) = \frac{7}{6}$ (Lean Theorem~\texttt{so3\_o2\_curvatures\_ordering}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_kleinian_su2_so3_dichotomy.pdf}
+\caption{\textbf{(a)} Complete Kleinian ADE dichotomy in $\SU(2)$ ($\psi_{\mathrm{fund}}(g) = 2 - \Tr(g)$): only $C_2 (4)$, $C_3 (\frac{5}{2})$, $C_4 (2)$, and the \emph{unique} non-abelian survivor $Q_8 = \beta_4$ ($\kappa_{\CM,\Lambda}^{\cb} = 1$, $\CMLSI \ge 2$) have strictly positive curvature; all $C_{n\ge 5}, 2D_{n\ge 3}, 2T, 2O, 2I$ collapse identically to $0$. \textbf{(b)} Contrast in $\OO(2)$ and $\SO(3)$: $D_2 (2), D_3 (\frac{3}{2}), D_4 (1)$ and the crystallographic quotients $A_4 (\frac{5}{3})$ and $S_4 (\frac{7}{6})$ revive strictly positive curvature, while $D_{n\ge 5}$ and icosahedral $A_5$ collapse to $0$ via the order-$\ge 5$ planar obstruction.}
+\label{fig:kleinian}
+\end{figure}
+
+\section{Discussion and Open Problems}\label{sec:open}
+
+Theorems~\ref{thm:fourier_bezout}--\ref{thm:kleinian} reveal a tight interplay between group amenability, Coxeter geometry, crystallographic symmetry, and noncommutative optimal transport. Three natural open problems stand out:
+\begin{enumerate}[label=\textbf{Open Problem \arabic*.},leftmargin=*,nosep]
+\item \textbf{Non-Amenable Curvature Gap Between $C^*_r(G)$ and $C^*_{\max}(G)$:} On a non-amenable group such as $\F_2$ equipped with a finite-rank $1$-cocycle $b : \F_2 \to \R^r$ having infinite image ($|b(\F_2)| = \infty \implies \kappa_{\mathrm{Gram}}(K) = 0$), the trivial character $\varepsilon$ fails to extend continuously to $C^*_r(\F_2)$. Can Kesten's spectral gap produce strictly positive $\kappa_{\BE}^{\cb}(\mathcal{L}_\psi) > 0$ on $C^*_r(\F_2)$ despite $\kappa_{\mathrm{Gram}}(K) = 0$ on $C^*_{\max}(\F_2)$?
+\item \textbf{Directional Kubo--Ando Curvature on Non-Simple Coxeter Root Subspaces:} Theorem~\ref{thm:rank2_law} proves that the Bakry--\'Emery directional curvature along interior Coxeter roots climbs as high as $\frac{2n+1}{3}$ in $A_n$ and $\frac{20}{3}$ in $W(F_4)$. Does a weighted or subspace-restricted Kubo--Ando gradient estimate capture this rank-$2$ plane amplification $\kappa_\alpha > 1$ beyond the global minimum $1$?
+\item \textbf{Universal Kubo--Ando Equivalence for $A_4$ and $S_4$ in $\SO(3)$:} While $Q_8 = \beta_4$ achieves exact $\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = 1$ via edge-symmetric operator SOS, do the revived $\SO(3)$ character multipliers $A_4$ ($\kappa_{\BE}^{\cb} = \frac{5}{3}$) and $S_4$ ($\kappa_{\BE}^{\cb} = \frac{7}{6}$) satisfy $\GE_\Lambda^{\cb}(\kappa_{\BE}^{\cb}, \infty)$ for all symmetric Kubo--Ando means $\Lambda$?
+\end{enumerate}
+
+\section{Layered Verification Architecture}\label{sec:verification}
+
+All algebraic cores and finite-group/Coxeter matrix certificates are independently machine-checked in the public MIT repository \url{https://github.com/lluiseriksson/nonabelian-fourier-coxeter-ricci} across two strictly separated layers:
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
+\toprule
+\textbf{Result} & \textbf{Analytic Proof (Paper)} & \textbf{Layer 1 (Lean~4.36.0, algebraic cores)} & \textbf{Layer 2 (Zero-Float Python, exact matrices)} \\
+\midrule
+Thm~\ref{thm:fourier_bezout} (Fourier law \& B\'ezout rigidity) & Schur product + comultiplication $\Delta$ + Hulanicki $\varepsilon$ + B\'ezout & \texttt{fourier\_dirichlet\_\allowbreak cocycle\_\allowbreak polarization}, \texttt{amenable\_bezout\_\allowbreak index\_cap} & \texttt{cert\_1}: direct $\C[S_3]$ and $\C[Q_8]$ group-algebra $\Gamma_1, \Gamma_2$ and $LDL^T$ audit \\
+Thm~\ref{thm:coxeter_univ} (Universal Coxeter \& $\F_r$) & BJS wall cocycle + hereditary box SOS + simple reflection $X = \lambda_s$ & \texttt{weighted\_coxeter\_\allowbreak min\_weight} & \texttt{cert\_2}: exact box-SOS PSD on $I_2(2)$--$I_2(6)$, weighted $B_2$ $(2,5)$ and $G_2$ $(3,7)$ \\
+Thm~\ref{thm:rank2_law} (Rank-$2$ plane additivity law) & Biconvexity + norm + $1-1-1+1=0$ orth.\ + $6$-chamber facet duality & 11 universal theorems (\texttt{coxeter\_biconvex\_*}, \texttt{dihedral\_*}, \texttt{six\_chamber\_*}, \texttt{antipodal\_*}, \texttt{an\_root\_*}, \texttt{d4\_f4\_*}) & \texttt{cert\_3}: exact $M_\alpha$ interpolation \& orthogonality on $A_2, A_3, B_2, B_3, W(D_4), W(F_4)$ ($1{,}152$ elems, $50$ planes) + RREF $I(b(W))_2$ on $A_2, A_3, B_2, B_3$ \\
+Thm~\ref{thm:kleinian} (Kleinian $\SU(2)$--$\SO(3)$--$\OO(2)$) & Order-$\ge 5$ $2$D B\'ezout obstruction + $\beta_4$ SOS + $\SO(3)$ revival & 4 theorems (\texttt{crystallographic\_\allowbreak order5\_*}, \texttt{su2\_five\_*}, \texttt{so3\_o2\_*}, \texttt{double\_cover\_*}) & \texttt{cert\_4} \& \texttt{cert\_5}: $C_2$--$C_6$ (exact $\Q(\sqrt{5})$ for $C_5$), $Q_8$ $32\times 32$ SOS, $2T$ collapse, $D_2$--$D_6$, $A_4 = \frac{5}{3}$, $S_4 = \frac{7}{6}$, $A_5 = 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Layered verification boundary separating analytic paper proofs, 18 standalone \texttt{Init}-only Lean~4.36.0 algebraic core theorems (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}), and AST-audited pure-\texttt{Fraction}/$\Q(\sqrt{5})$ Python matrix certificates (\texttt{ZERO\_FLOAT\_AST\_CLEAN}).}
+\label{tab:verification}
+\end{table}
+
+\begin{itemize}[nosep]
+\item \textbf{Layer 1 (\texttt{lean/\allowbreak NonAbelianFourierCoxeterRicci.lean}):} 18 standalone zero-Mathlib (\texttt{Init}-only) Lean~4.36.0 theorems compiling cleanly under \texttt{lean -DwarningAsError=true} with 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, and no custom axioms.
+\item \textbf{Layer 2 (\texttt{verify/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py}):} Pure Python standard library (\texttt{fractions.\allowbreak Fraction} and exact $\Q(\sqrt{5})$ arithmetic; passing its own AST self-audit \texttt{ZERO\_\allowbreak FLOAT\_\allowbreak AST\_\allowbreak CLEAN}), executing 5 exact suites (\texttt{cert\_1}--\texttt{cert\_5}) in $<2$\,s and generating \texttt{verify/\allowbreak c13\_\allowbreak exact\_\allowbreak certificate.json} with
+\begin{center}
+\footnotesize\texttt{master\_sha256 = 92cfd4b67d541a78107043106d5e8d4439702155a041f2f1359227c66062a279}.
+\end{center}
+\end{itemize}
+
+\begin{thebibliography}{10}
+
+\bibitem{Schoenberg1938}
+I.~J. Schoenberg,
+\emph{Metric spaces and positive definite functions},
+Trans. Amer. Math. Soc. \textbf{44} (1938), 522--536.
+
+\bibitem{BJS1988}
+M.~Bo\.zejko, T.~Januszkiewicz, and R.~J. Spatzier,
+\emph{Infinite Coxeter groups do not have Kazhdan's property},
+J. Operator Theory \textbf{19} (1988), 63--67.
+
+\bibitem{Dyer1990}
+M.~Dyer,
+\emph{Reflection subgroups of Coxeter systems},
+J. Algebra \textbf{135} (1990), 57--73.
+
+\bibitem{JungeZeng2015}
+M.~Junge and Q.~Zeng,
+\emph{Noncommutative martingale deviation and Poincar\'e type inequalities with applications},
+Probab. Theory Related Fields \textbf{161} (2015), 449--507.
+
+\bibitem{CarlenMaas2017}
+E.~A. Carlen and J.~Maas,
+\emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance},
+J. Funct. Anal. \textbf{273} (2017), 1810--1869.
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang,
+\emph{Complete gradient estimates of quantum Markov semigroups},
+Comm. Math. Phys. \textbf{387} (2021), 761--791.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge,
+\emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below},
+Adv. Math. \textbf{394} (2022), 108129.
+
+\bibitem{MunchWirthZhang2024}
+F.~M\"unch, M.~Wirth, and H.~Zhang,
+\emph{Complete Ricci curvature bounds for quantum Markov semigroups},
+arXiv:2402.07855 (2024).
+
+\bibitem{ErikssonC11}
+L.~Eriksson,
+\emph{Exact Hadamard-square entropic Ricci curvature of Schur multiplier quantum Markov semigroups: zero entanglement gap, Veronese--B\'ezout $2^r$ rigidity, and universal Kubo--Ando bounds},
+AIRR.SCIENCE \texttt{ARR-2026-509WYBT8PJ953AWW} v1 (2026).
+
+\bibitem{ErikssonC12}
+L.~Eriksson,
+\emph{Projective invariance, Cayley--Bacharach moduli, and two-sided SOS rigidity for entropic Ricci curvature of Schur multiplier semigroups},
+AIRR.SCIENCE \texttt{ARR-2026-0DH9B5MBAB8R5AY7} v1 (2026).
+
+\end{thebibliography}
+
+\end{document}
