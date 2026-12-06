@@ -5,12 +5,15 @@
       "Q8_su2_direct_group_algebra": {
         "diff_rank": 6,
         "kappa_exact": "1",
-        "order": 8
+        "order": 8,
+        "right_regular_intertwining": true
       },
       "S3_coxeter_direct_group_algebra": {
         "diff_rank": 3,
         "kappa_exact": "1",
-        "order": 6
+        "left_regular_noncentral_failure_confirmed": true,
+        "order": 6,
+        "right_regular_intertwining": true
       }
     },
     "cert_2_coxeter_wall_hypercube_and_weights": {
@@ -336,5 +339,5 @@
       }
     }
   },
-  "master_sha256": "92cfd4b67d541a78107043106d5e8d4439702155a041f2f1359227c66062a279"
+  "master_sha256": "cc4e661288dd888b1f93e9a0d94caa3b51371288832264bcc0254e0b0f8a7270"
 }

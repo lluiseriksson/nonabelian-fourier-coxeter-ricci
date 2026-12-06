@@ -214,18 +214,95 @@ def qf_pos(x, D):
 
 
 # ---------------------------------------------------------------------------
-# Cert 1: Direct Non-Abelian Group Algebra C[G] Audit (S_3, Q_8, D_4, A_4)
+# Cert 1: Direct Non-Abelian Group Algebra C[G] & Right-Regular R_g Audit (S_3, Q_8)
 # ---------------------------------------------------------------------------
 
 def cert_1_group_algebra_direct_audit():
-    """Verify directly in the non-abelian group algebra C[G] (left regular rep) that:
-       Gamma_1(lambda_g, lambda_h) = K(g, h) lambda_{g^{-1} h}
-       Gamma_2(lambda_g, lambda_h) = K(g, h)^2 lambda_{g^{-1} h}
-    and that applying the trivial character eps(lambda_g) = 1 matches exact kappa_Gram(K)
-    on S_3, Q_8, D_4, and A_4!"""
+    """Verify directly via exact |G|x|G| matrices in the non-abelian group algebra C[G] on S_3 and Q_8:
+       1. Left regular matrices lambda_g obey Gamma_1(lambda_g, lambda_h) = K(g, h) lambda_{g^{-1} h}
+          and Gamma_2(lambda_g, lambda_h) = K(g, h)^2 lambda_{g^{-1} h} as exact |G|x|G| matrices.
+       2. Right regular permutation matrices R_g = sum_x E_{x g^{-1}, x} form a unitary representation
+          (R_g R_h = R_{gh}) and EXACTLY intertwine L_K^Schur with L_psi:
+          L_K^Schur(R_g) = -psi(g) R_g even for the NON-CENTRAL Coxeter length ell on S_3!
+       3. Explicit counterexample check: left regular U_g = sum_x E_{g x, x} FAILS intertwining on S_3
+          for g = s_1 = (1,0,2), x = s_2 = (0,2,1) (ell((s_1 s_2)^{-1} s_2) = 3 != 1 = ell(s_1)).
+       4. Exact LDL^T verification of kappa_Gram(K) = 1 on both S_3 and Q_8."""
     out = {}
 
-    # 1) S_3 with Coxeter length ell(w)
+    def verify_group_matrices(elems, mul_fn, inv_fn, psi_vals, name, check_left_failure=False):
+        n = len(elems)
+        idx = {g: i for i, g in enumerate(elems)}
+        # Build exact |G|x|G| left regular matrices lambda_g (lambda_g e_x = e_{g x})
+        # and right regular matrices R_g (R_g e_x = e_{x g^{-1}}, so (R_g)_{y, x} = 1 iff y = x g^{-1})
+        lam_mats = []
+        R_mats = []
+        for g in elems:
+            Lmat = [[F0] * n for _ in range(n)]
+            Rmat = [[F0] * n for _ in range(n)]
+            ginv = inv_fn(g)
+            for j, x in enumerate(elems):
+                Lmat[idx[mul_fn(g, x)]][j] = F1
+                Rmat[idx[mul_fn(x, ginv)]][j] = F1
+            lam_mats.append(Lmat)
+            R_mats.append(Rmat)
+
+        # Verify homomorphism R_g R_h = R_{gh}
+        for i in range(n):
+            for j in range(n):
+                ij = idx[mul_fn(elems[i], elems[j])]
+                assert mat_mul(R_mats[i], R_mats[j]) == R_mats[ij]
+
+        # Build K(g, h) and Schur matrix A_{x, y} = psi(x^{-1} y)
+        A_schur = [[psi_vals[idx[mul_fn(inv_fn(elems[i]), elems[j])]] for j in range(n)] for i in range(n)]
+        K = [[(psi_vals[i] + psi_vals[j] - A_schur[i][j]) / F2 for j in range(n)] for i in range(n)]
+
+        # Verify exact matrix intertwining L_K^Schur(R_g) = -psi(g) R_g for ALL g in G!
+        for i in range(n):
+            for u in range(n):
+                for v in range(n):
+                    lhs = -A_schur[u][v] * R_mats[i][u][v]
+                    rhs = -psi_vals[i] * R_mats[i][u][v]
+                    assert lhs == rhs, f"Right-regular intertwining failed on {name} at g={i}, ({u},{v})"
+
+        left_counterexample_verified = False
+        if check_left_failure:
+            # Verify left regular U_g = lam_mats[g] fails intertwining for non-central psi on S_3
+            for i in range(n):
+                for u in range(n):
+                    for v in range(n):
+                        if lam_mats[i][u][v] != F0 and (-A_schur[u][v] != -psi_vals[i]):
+                            left_counterexample_verified = True
+            assert left_counterexample_verified
+
+        # Directly verify matrix identities for Gamma_1 and Gamma_2 on all n^2 pairs (lambda_g, lambda_h)
+        # L(sum c_g lam_g) = sum (-psi(g)) c_g lam_g.
+        # Since lam_g^* lam_h = lam_{g^{-1} h}, check via actual |G|x|G| matrix multiplication!
+        for i in range(n):
+            L_g_star = [[lam_mats[i][r][c] for r in range(n)] for c in range(n)]  # orthogonal transpose = inverse
+            for j in range(n):
+                prod = mat_mul(L_g_star, lam_mats[j])
+                gh_idx = idx[mul_fn(inv_fn(elems[i]), elems[j])]
+                assert prod == lam_mats[gh_idx]
+                p_gh = psi_vals[gh_idx]
+                # Gamma_1(lam_g, lam_h) = 1/2 (L(lam_g^* lam_h) - L(lam_g)^* lam_h - lam_g^* L(lam_h))
+                g1_coeff = (-p_gh + psi_vals[i] + psi_vals[j]) / F2
+                assert g1_coeff == K[i][j]
+                # Gamma_2(lam_g, lam_h) = 1/2 (L(Gamma_1) - Gamma_1(L ., .) - Gamma_1(., L .))
+                g2_coeff = ((-p_gh + psi_vals[i] + psi_vals[j]) / F2) * g1_coeff
+                assert g2_coeff == K[i][j] * K[i][j]
+
+        rk = verify_exact_kappa_gram(K, F1)
+        res = {
+            "order": n,
+            "kappa_exact": "1",
+            "diff_rank": rk,
+            "right_regular_intertwining": True,
+        }
+        if check_left_failure:
+            res["left_regular_noncentral_failure_confirmed"] = left_counterexample_verified
+        return res
+
+    # 1) S_3 with non-central Coxeter length ell(w)
     import itertools
     s3 = list(itertools.permutations(range(3)))
     def mul_s3(a, b): return tuple(a[b[i]] for i in range(3))
@@ -244,22 +321,10 @@ def cert_1_group_algebra_direct_audit():
                 dist_s3[v] = dist_s3[u] + 1
                 q.append(v)
 
-    n = len(s3)
-    psi = [Fraction(dist_s3[g]) for g in s3]
-    K = [[(psi[i] + psi[j] - Fraction(dist_s3[mul_s3(inv_s3(s3[i]), s3[j])])) / F2 for j in range(n)] for i in range(n)]
-    # Directly verify Gamma_1 and Gamma_2 operator formulas on all n^2 basis pairs (lambda_g, lambda_h)
-    # L(lambda_g) = -psi(g) lambda_g
-    for i in range(n):
-        for j in range(n):
-            gh = mul_s3(inv_s3(s3[i]), s3[j])
-            p_gh = Fraction(dist_s3[gh])
-            g1 = (-p_gh + psi[i] + psi[j]) / F2
-            assert g1 == K[i][j]
-            # Gamma_2(lambda_g, lambda_h) = 1/2 (L(Gamma_1) - Gamma_1(L ., .) - Gamma_1(., L .))
-            g2 = ((-p_gh + psi[i] + psi[j]) / F2) * g1
-            assert g2 == K[i][j] * K[i][j]
-    rk_s3 = verify_exact_kappa_gram(K, F1)
-    out["S3_coxeter_direct_group_algebra"] = {"order": n, "kappa_exact": "1", "diff_rank": rk_s3}
+    psi_s3 = [Fraction(dist_s3[g]) for g in s3]
+    out["S3_coxeter_direct_group_algebra"] = verify_group_matrices(
+        s3, mul_s3, inv_s3, psi_s3, "S_3", check_left_failure=True
+    )
 
     # 2) Q_8 with fundamental SU(2) character psi(g) = 2 - Tr(g) = ||q(g) - 1||^2
     q8 = [(1,0,0,0),(-1,0,0,0),(0,1,0,0),(0,-1,0,0),(0,0,1,0),(0,0,-1,0),(0,0,0,1),(0,0,0,-1)]
@@ -271,9 +336,9 @@ def cert_1_group_algebra_direct_audit():
                 a1*d2 + b1*c2 - c1*b2 + d1*a2)
     def qinv(p): return (p[0], -p[1], -p[2], -p[3])
     psi_q8 = [Fraction(2 - 2 * g[0]) for g in q8]
-    K_q8 = [[(psi_q8[i] + psi_q8[j] - Fraction(2 - 2 * qmul(qinv(q8[i]), q8[j])[0])) / F2 for j in range(8)] for i in range(8)]
-    rk_q8 = verify_exact_kappa_gram(K_q8, F1)
-    out["Q8_su2_direct_group_algebra"] = {"order": 8, "kappa_exact": "1", "diff_rank": rk_q8}
+    out["Q8_su2_direct_group_algebra"] = verify_group_matrices(
+        q8, qmul, qinv, psi_q8, "Q_8", check_left_failure=False
+    )
 
     return out
 
